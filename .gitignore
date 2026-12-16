@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Render outputs & temporary captures (jangan masuk Git)
+output/*.mp4
+output/*.m4a
+output/*.wav
+output/frames_*/
+output/qa_*/
+output/*_contact_sheet.png
+
+# Raw WAV duplicates (simpan MP3 saja)
+assets/audio/*.wav
+
+# OS & editor files
+.DS_Store
+Thumbs.db

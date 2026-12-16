@@ -1,0 +1,10 @@
+{
+  "name": "di-balik-dinding-lift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stylized 3D toon-shaded vertical YouTube Short (9:16) in Three.js matching @MimpibasahWNI art style",
+  "dependencies": {
+    "three": "^0.183.2"
+  }
+}

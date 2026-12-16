@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Kenapa Keyboard QWERTY, Bukan ABCDE? — 3D Toon Short (@MimpibasahWNI Style)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #101318;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", "Arial Black", "Segoe UI Black", "Segoe UI", system-ui, sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #dfd3be;
+      transform-origin: center center;
+    }
+    #canvas-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #canvas-wrap canvas {
+      display: block;
+      width: 1080px !important;
+      height: 1920px !important;
+    }
+    /* Burned-in Shorts Subtitles — Safe Zone: y = 70%, horizontally centered, bottom 22% & right 15%+ clear */
+    #subtitle-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 70%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      padding: 0;
+      z-index: 20;
+    }
+    #subtitle-text {
+      max-width: 730px; /* Centered inside 1080px -> leaves 175px (16.2%) clear on left & right */
+      font-family: "Arial Black", "Segoe UI Black", "Impact", "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 74px;
+      line-height: 1.06;
+      letter-spacing: 1px;
+      text-align: center;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 20px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        0 6px 0 #000000,
+        0 12px 22px rgba(0, 0, 0, 0.55);
+      transform-origin: center center;
+      white-space: pre-line;
+      opacity: 0;
+    }
+    #subtitle-text.accent {
+      color: #ffe055;
+    }
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0) 64%, rgba(0,0,0,0.20) 100%);
+      z-index: 10;
+    }
+    #preview-ui {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16, 20, 28, 0.9);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      z-index: 100;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    body.capture-mode #preview-ui {
+      display: none !important;
+    }
+    body.capture-mode {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    #preview-ui button {
+      background: #28969e;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    #scrubber { width: 260px; }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="whip-blur" x="-15%" y="-5%" width="130%" height="110%">
+        <feGaussianBlur id="whip-blur-node" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="stage">
+    <div id="canvas-wrap"></div>
+    <div id="vignette"></div>
+    <div id="subtitle-layer">
+      <div id="subtitle-text"></div>
+    </div>
+  </div>
+
+  <div id="preview-ui">
+    <button id="btn-play">Play / Pause</button>
+    <input id="scrubber" type="range" min="0" max="97.0" step="0.0333" value="0" />
+    <span id="time-readout">0.00s / 97.00s</span>
+  </div>
+
+  <script type="module" src="/src/qwerty/qwertyMain.js"></script>
+</body>
+</html>
