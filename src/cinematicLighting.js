@@ -502,8 +502,11 @@ export function createCinematicLightRig(scene) {
     },
   };
 
-  function setMood(moodName) {
-    const m = MOODS[moodName] || MOODS.kitchenBright;
+  function setMood(moodNameOrConfig) {
+    const m =
+      typeof moodNameOrConfig === 'string'
+        ? (MOODS[moodNameOrConfig] || MOODS.kitchenBright)
+        : { ...MOODS.kitchenBright, ...moodNameOrConfig };
     scene.background.setHex(m.bg);
     if (scene.fog) {
       scene.fog.color.setHex(m.fogColor);

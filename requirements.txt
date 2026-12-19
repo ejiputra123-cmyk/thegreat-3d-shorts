@@ -1,0 +1,13 @@
+playwright>=1.45.0
+pillow>=10.0.0
+numpy>=1.26.0
+imageio-ffmpeg>=0.5.1
+# Word-level alignment (scripts/align_audio.py):
+# On Python 3.15+, install with:
+#   pip install --only-binary=:all: ctranslate2 huggingface-hub "tokenizers<1,>=0.13" tqdm
+#   pip install --no-deps faster-whisper
+ctranslate2>=4.0.0
+huggingface-hub>=0.21.0
+tokenizers>=0.13,<1.0
+tqdm>=4.60.0
+faster-whisper>=1.0.3
